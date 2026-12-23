@@ -17,13 +17,13 @@
 El 23-12-2026 --:--:--, las siguientes flotas se enfrentaron en batalla:
 
 
-[color=#ff0000][b]Atacante[/b][/color] Espacio infinito
+[color=#ff0000][b]Atacante[/b][/color]
 [color=#ff0000]________________________________________________[/color]
 
 [color=#fc850c]Nave pequeña de carga 96[/color]
 [color=#ff0000]_________________________________________[/color]
 
-[color=#008000][b]Defensor[/b][/color] Engineer Osiris [[i]MAF[/i]]
+[color=#008000][b]Defensor[/b][/color]
 [color=#008000]________________________________________________[/color]
 
 [color=#1c84be]Cazador ligero 89[/color]
@@ -33,13 +33,13 @@ El 23-12-2026 --:--:--, las siguientes flotas se enfrentaron en batalla:
 
 Después de la batalla…
 
-[color=#ff0000][b]Atacante[/b][/color] Espacio infinito
+[color=#ff0000][b]Atacante[/b][/color]
 [color=#ff0000]________________________________________________[/color]
 
 Destruido!
 [color=#ff0000]_________________________________________[/color]
 
-[color=#008000][b]Defensor[/b][/color] Engineer Osiris [[i]MAF[/i]]
+[color=#008000][b]Defensor[/b][/color]
 [color=#008000]________________________________________________[/color]
 
 [color=#1c84be]Cazador ligero 89 [b]( -0 )[/b][/color]
@@ -147,7 +147,7 @@ El defensor ha tenido un beneficio de [color=#fc850c][b]0[/b][/color] unidades.
   }
 
   /**
-   * Tokenizes BBCode while preserving literal brackets such as alliance tags [MAF] or [[i]MAF[/i]].
+   * Tokenizes BBCode while preserving literal brackets such as alliance tags [TAG] or [[i]TAG[/i]].
    */
   function tokenizeBBCode(input) {
     const tokens = [];
@@ -428,7 +428,7 @@ El defensor ha tenido un beneficio de [color=#fc850c][b]0[/b][/color] unidades.
 
   /**
    * Renders a BBCode line preserving ONLY structural formatting (<strong>, <em>, <a>) without colors/markers.
-   * Used by V2 Unicode Rich mode so bolds, italics ([MAF]), and links paste cleanly into WoltLab 6.2.
+   * Used by V2 Unicode Rich mode so bolds, italics ([TAG]), and links paste cleanly into WoltLab 6.2.
    */
   function lineToStructuralHtml(line) {
     const segments = lineToStyledSegments(line);
