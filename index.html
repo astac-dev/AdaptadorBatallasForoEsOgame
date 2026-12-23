@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptador de Batallas OGotcha a Foro OGame ES (WoltLab Suite 6.2)</title>
+  <meta name="description" content="Herramienta web gratuita para convertir reportes de batalla de OGotcha al formato compatible con el nuevo foro OGame ES (WoltLab Suite 6.2.10), sin etiquetas BBCode rotas y con generador de título [TOT].">
+  <meta property="og:title" content="Adaptador de Batallas OGotcha → Foro OGame ES">
+  <meta property="og:description" content="Convierte al instante reportes compactados en OGotcha para publicarlos limpios o con formato visual en WoltLab Suite 6.2.10.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111722'/%3E%3Cpath d='M16 5 26 25l-10-4.5L6 25 16 5Z' fill='none' stroke='%23fa8c16' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233395eb'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 21 12 17 3 21 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Adaptador de Batallas OGame ES</h1>
+          <p class="brand-subtitle">Convierte reportes BBCode de OGotcha al formato del nuevo foro sin etiquetas rotas</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="compat-tag">Origen: <strong>OGotcha 5.x</strong></span>
+        <span class="compat-tag">Destino: <strong>WoltLab Suite™ 6.2.10</strong></span>
+      </div>
+    </header>
+
+    <section class="options-bar" aria-label="Opciones de conversión">
+      <div class="options-group">
+        <div class="select-control">
+          <label for="opt-spacing">Espaciado de filas:</label>
+          <select id="opt-spacing">
+            <option value="double">Amplio (línea en blanco entre filas)</option>
+            <option value="standard">Por bloques (recomendado editor CKEditor 5)</option>
+            <option value="compact">Compacto (sin líneas vacías extra)</option>
+          </select>
+        </div>
+
+        <label class="toggle-item" for="opt-remove-footer">
+          <input type="checkbox" id="opt-remove-footer" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-label">Quitar firma OGotcha</span>
+        </label>
+
+        <label class="toggle-item" for="opt-translate-en">
+          <input type="checkbox" id="opt-translate-en">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-label">Traducir líneas en inglés</span>
+          <span id="english-detected-chip" class="hint-chip" hidden>1 en inglés</span>
+        </label>
+      </div>
+
+      <div class="options-group">
+        <label class="toggle-item" for="opt-hide-attacker">
+          <input type="checkbox" id="opt-hide-attacker">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-label">Ocultar nick Atacante</span>
+        </label>
+
+        <label class="toggle-item" for="opt-hide-defender">
+          <input type="checkbox" id="opt-hide-defender">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-label">Ocultar nick Defensor</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="title-generator" aria-label="Título sugerido para el hilo del foro">
+      <div class="title-generator-info">
+        <span class="title-tag">Título del hilo</span>
+        <input
+          type="text"
+          id="thread-title-output"
+          class="title-preview-input"
+          readonly
+          aria-label="Título reglamentario generado para el hilo de batalla"
+          placeholder="Se generará automáticamente el título [TOT: ...] Atacante vs. Defensor (A: ..., D: ...)"
+        >
+      </div>
+      <button type="button" id="btn-copy-title" class="btn btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        Copiar título
+      </button>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Panel Izquierdo: Entrada OGotcha -->
+      <section class="panel" aria-labelledby="heading-input">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="heading-input" class="panel-title">1. Reporte original (OGotcha)</h2>
+            <span class="panel-badge">BBCode</span>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="btn-paste-input" class="btn btn-ghost" title="Pegar desde el portapapeles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              </svg>
+              Pegar
+            </button>
+            <button type="button" id="btn-load-sample" class="btn btn-ghost" title="Cargar reporte de muestra">
+              Ejemplo
+            </button>
+            <button type="button" id="btn-clear-input" class="btn btn-ghost" title="Vaciar entrada">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <textarea
+            id="bbcode-input"
+            class="code-textarea"
+            spellcheck="false"
+            aria-label="Reporte BBCode original generado por OGotcha"
+            placeholder="Pega aquí el código BBCode copiado de OGotcha ([align=center], [color=#...], etc.)..."
+          ></textarea>
+        </div>
+
+        <div class="panel-footer">
+          <div class="stats-row">
+            <span class="stat-pill">Caracteres: <strong id="stat-input-chars">0</strong></span>
+            <span class="stat-pill">Etiquetas limpiadas: <strong id="stat-tags-cleaned">0</strong></span>
+          </div>
+          <span>Respeta corchetes de alianzas <code>[TAG]</code></span>
+        </div>
+      </section>
+
+      <!-- Panel Derecho: Salida Foro OGame ES -->
+      <section class="panel" aria-labelledby="heading-output">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="heading-output" class="panel-title">2. Resultado para Foro OGame ES</h2>
+            <div class="tab-group" role="tablist" aria-label="Modo de visualización del resultado">
+              <button type="button" id="tab-plain" class="tab-btn" role="tab" aria-selected="true">
+                Texto limpio
+              </button>
+              <button type="button" id="tab-visual" class="tab-btn" role="tab" aria-selected="false">
+                Vista visual
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" id="btn-copy-rich" class="btn btn-secondary" title="Copia con formato HTML (negritas, colores y centrado) para pegar directo en el editor visual de WoltLab 6.2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              Copiar con colores
+            </button>
+            <button type="button" id="btn-copy-plain" class="btn btn-primary" title="Copia el texto 100% limpio sin ninguna etiqueta BBCode">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copiar texto limpio
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <textarea
+            id="plain-output"
+            class="code-textarea"
+            readonly
+            spellcheck="false"
+            aria-label="Reporte adaptado en texto limpio para el foro OGame ES"
+            placeholder="Aquí aparecerá la batalla limpia sin etiquetas BBCode..."
+          ></textarea>
+          <div
+            id="visual-preview"
+            class="visual-preview"
+            hidden
+            aria-label="Vista previa visual de la batalla"
+          ></div>
+        </div>
+
+        <div class="panel-footer">
+          <div class="stats-row">
+            <span class="stat-pill">Líneas útiles: <strong id="stat-output-lines">0</strong></span>
+          </div>
+          <span>Compatible con WoltLab Suite™ 6.2.10 (CKEditor 5)</span>
+        </div>
+      </section>
+    </main>
+
+    <section class="usage-strip" aria-label="Instrucciones rápidas">
+      <div class="usage-item">
+        <span class="step-num">1</span>
+        <div class="usage-text">
+          <strong>Compacta en OGotcha</strong> con tu clave API (`cr-es-...`) y copia el resultado estándar para foros.
+        </div>
+      </div>
+      <div class="usage-item">
+        <span class="step-num">2</span>
+        <div class="usage-text">
+          <strong>Pégalo en el panel izquierdo</strong>. El adaptador elimina las etiquetas BBCode que WoltLab 6.2 ya no procesa y conserva los tags de alianza <code>[TAG]</code>.
+        </div>
+      </div>
+      <div class="usage-item">
+        <span class="step-num">3</span>
+        <div class="usage-text">
+          <strong>Elige cómo pegar en el foro</strong>: usa <strong>Copiar texto limpio</strong> para texto plano seguro o <strong>Copiar con colores</strong> para pegar formato enriquecido en el editor visual.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    Herramienta de código abierto para la comunidad hispana de OGame ·
+    <a href="https://github.com/astac-dev/AdaptadorBatallasForoEsOgame" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+  </footer>
+
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="copy-toast-msg">Copiado al portapapeles</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
