@@ -4,42 +4,23 @@ Herramienta web ligera en **HTML, CSS y JavaScript puro** (sin dependencias ni s
 
 ## 🌐 Uso directo desde el navegador
 
-Una vez publicado en GitHub Pages, cualquier jugador puede abrir la herramienta directamente desde su navegador:
-
 👉 **[https://astac-dev.github.io/AdaptadorBatallasForoEsOgame/](https://astac-dev.github.io/AdaptadorBatallasForoEsOgame/)**
 
-También puedes descargar el repositorio y abrir `index.html` con doble clic en cualquier navegador moderno (funciona 100 % offline).
-
 ---
 
-## ✨ ¿Por qué es necesario este adaptador?
+## ✨ Versiones de exportación incluidas
 
-Con la migración del foro de OGame ES a **WoltLab Suite™ 6.2.10**, el nuevo editor visual (**CKEditor 5**) dejó de interpretar bloques crudos de BBCode antiguo (`[align=center]`, `[color=#ff0000]`, `[size=16]`, etc.) al pegarlos como texto, dejando etiquetas rotas y haciendo ilegibles las batallas de OGotcha.
+Como WoltLab Suite 6.2 desactiva por servidor los colores libres de fuente (`FontColor`) y el HTML crudo (`HtmlEmbed`) para proteger la legibilidad entre temas claro y oscuro, el adaptador ofrece **4 modos de salida** listos para pegar en el foro:
 
-Esta herramienta resuelve el problema al instante ofreciendo:
+1. **Texto limpio (Base 100 % compatible)**
+   - Elimina todas las etiquetas BBCode rotas (`[align]`, `[color]`, `[size]`, `[b]`, `[i]`, `[url]`) respetando intactos los corchetes reales de alianza como `Engineer Osiris [MAF]`.
+2. **V1 · Marcadores nativos de WoltLab 6.2 (`<mark class="marker-*">`)**
+   - Convierte los colores de OGotcha en los 4 resaltadores oficiales permitidos por el filtro del servidor de WoltLab 6.2 (`marker-error` rojo, `marker-success` verde, `marker-warning` ámbar y `marker-info` azul) junto con centrado nativo `<p class="text-center">`, negritas y cursivas.
+3. **V2 · Iconos Unicode + Negritas y Centrado (`🔴` `🟢` `🟠` `🔵`)**
+   - Sustituye los colores bloqueados por indicadores visuales semánticos en Unicode (`🔴 Atacante`, `🟢 Defensor`, `🟠`/`🔵` flotas, `💥 ¡Destruido!`, `🏆`, `📊`) combinados con centrado `text-center` y negritas (o en texto plano puro).
+4. **V3 · Imagen PNG HD (Colores originales de OGotcha)**
+   - Dibuja el reporte completo en un `<canvas>` Retina 2x con fondo espacial oscuro y todos los colores originales exactos de OGotcha (`#ff0000`, `#fc850c`, `#008000`, `#1c84be`, `#3183e7`), listo para **copiar la imagen al portapapeles (`Ctrl + V`)** o **descargar el archivo `.png`**.
 
-1. **Texto Limpio para Foro (`Copiar texto limpio`)**:
-   - Elimina de forma segura todas las etiquetas BBCode (`[align]`, `[color]`, `[size]`, `[b]`, `[i]`, `[url]`, incluso cuando el traductor del navegador las altera como `[alinear='centro']`).
-   - **Respeta intactos** los corchetes reales de las alianzas (ej. `Engineer Osiris [[i]MAF[/i]]` → `Engineer Osiris [MAF]`) y coordenadas.
-   - Permite elegir entre **espaciado amplio** (línea en blanco entre filas), **por bloques** o **compacto**.
-2. **Pegado Visual con Colores (`Copiar con colores`)**:
-   - Copia el reporte en formato **HTML enriquecido (`text/html`)** en el portapapeles para pegarlo directamente (`Ctrl + V`) en el editor visual de WoltLab Suite 6.2 conservando centrado, negritas, cursivas y colores sin mostrar ninguna etiqueta BBCode.
-3. **Generador automático del título reglamentario `[TOT]`**:
-   - Calcula automáticamente las pérdidas totales y genera el asunto oficial exigido en las secciones de Batallas de OGame ES:
-     `[TOT: 384.000] Espacio infinito vs. Engineer Osiris [MAF] (A: 384.000, D: 0)` (compatible con batallas individuales y SAC).
-4. **Opciones adicionales para jugadores**:
-   - **Quitar firma de OGotcha** (`Monitorizado por OGotcha...`).
-   - **Traducir líneas en inglés** que OGotcha 5.1.0 deja sin localizar al español (`At these space coordinates now float...`, `The defender gain a wreckage field of...`, `Debris harvested by...`).
-   - **Ocultar nick del Atacante y/o Defensor** con un clic.
-
----
-
-## 📁 Estructura del proyecto
-
-```text
-AdaptadorBatallasForoEsOgame/
-├── index.html   # Interfaz semántica y accesible en español
-├── styles.css   # Sistema de diseño Vanilla CSS responsivo
-├── app.js       # Motor de tokenización BBCode, conversión y portapapeles
-└── README.md    # Documentación del proyecto
-```
+Además incluye:
+- **Generador automático de título `[TOT]`**: `[TOT: 384.000] Espacio infinito vs. Engineer Osiris [MAF] (A: 384.000, D: 0)`.
+- **Opciones rápidas**: espaciado configurable, quitar firma de OGotcha, traducir líneas que OGotcha 5.1.0 deja en inglés y ocultar nick de atacante o defensor.

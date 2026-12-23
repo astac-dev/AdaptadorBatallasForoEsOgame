@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adaptador de Batallas OGotcha a Foro OGame ES (WoltLab Suite 6.2)</title>
-  <meta name="description" content="Herramienta web gratuita para convertir reportes de batalla de OGotcha al formato compatible con el nuevo foro OGame ES (WoltLab Suite 6.2.10), sin etiquetas BBCode rotas y con generador de título [TOT].">
+  <meta name="description" content="Herramienta web gratuita para convertir reportes de batalla de OGotcha al nuevo foro OGame ES (WoltLab Suite 6.2.10): texto limpio, marcadores nativos WoltLab, iconos Unicode e imagen PNG HD.">
   <meta property="og:title" content="Adaptador de Batallas OGotcha → Foro OGame ES">
-  <meta property="og:description" content="Convierte al instante reportes compactados en OGotcha para publicarlos limpios o con formato visual en WoltLab Suite 6.2.10.">
+  <meta property="og:description" content="Convierte reportes de OGotcha en 4 versiones compatibles con WoltLab Suite 6.2.10: Texto limpio, Marcadores nativos, Iconos Unicode e Imagen PNG HD.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111722'/%3E%3Cpath d='M16 5 26 25l-10-4.5L6 25 16 5Z' fill='none' stroke='%23fa8c16' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233395eb'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
         </div>
         <div class="brand-copy">
           <h1>Adaptador de Batallas OGame ES</h1>
-          <p class="brand-subtitle">Convierte reportes BBCode de OGotcha al formato del nuevo foro sin etiquetas rotas</p>
+          <p class="brand-subtitle">Convierte reportes BBCode de OGotcha en versiones compatibles con WoltLab Suite™ 6.2.10</p>
         </div>
       </div>
 
@@ -38,10 +38,10 @@
     <section class="options-bar" aria-label="Opciones de conversión">
       <div class="options-group">
         <div class="select-control">
-          <label for="opt-spacing">Espaciado de filas:</label>
+          <label for="opt-spacing">Espaciado texto:</label>
           <select id="opt-spacing">
             <option value="double">Amplio (línea en blanco entre filas)</option>
-            <option value="standard">Por bloques (recomendado editor CKEditor 5)</option>
+            <option value="standard">Por bloques (recomendado CKEditor 5)</option>
             <option value="compact">Compacto (sin líneas vacías extra)</option>
           </select>
         </div>
@@ -140,35 +140,66 @@
         </div>
       </section>
 
-      <!-- Panel Derecho: Salida Foro OGame ES -->
+      <!-- Panel Derecho: Versiones de Exportación Foro OGame ES -->
       <section class="panel" aria-labelledby="heading-output">
         <div class="panel-header">
           <div class="panel-title-wrap">
-            <h2 id="heading-output" class="panel-title">2. Resultado para Foro OGame ES</h2>
-            <div class="tab-group" role="tablist" aria-label="Modo de visualización del resultado">
-              <button type="button" id="tab-plain" class="tab-btn" role="tab" aria-selected="true">
-                Texto limpio
-              </button>
-              <button type="button" id="tab-visual" class="tab-btn" role="tab" aria-selected="false">
-                Vista visual
-              </button>
-            </div>
+            <h2 id="heading-output" class="panel-title">2. Versiones para exportar</h2>
           </div>
 
-          <div class="panel-actions">
-            <button type="button" id="btn-copy-rich" class="btn btn-secondary" title="Copia con formato HTML (negritas, colores y centrado) para pegar directo en el editor visual de WoltLab 6.2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-              Copiar con colores
+          <div class="tab-group" role="tablist" aria-label="Versión de exportación">
+            <button type="button" id="tab-plain" class="tab-btn" role="tab" aria-selected="true">
+              Texto limpio
             </button>
-            <button type="button" id="btn-copy-plain" class="btn btn-primary" title="Copia el texto 100% limpio sin ninguna etiqueta BBCode">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
+            <button type="button" id="tab-markers" class="tab-btn" role="tab" aria-selected="false">
+              V1 · Marcadores
+            </button>
+            <button type="button" id="tab-unicode" class="tab-btn" role="tab" aria-selected="false">
+              V2 · Unicode
+            </button>
+            <button type="button" id="tab-image" class="tab-btn" role="tab" aria-selected="false">
+              V3 · Imagen PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra contextual según la versión seleccionada -->
+        <div class="export-subbar">
+          <p id="mode-description" class="mode-explain">
+            <strong>Texto limpio:</strong> sin ninguna etiqueta BBCode. Seguro en cualquier configuración del foro.
+          </p>
+
+          <!-- Acciones: Texto limpio -->
+          <div id="actions-plain" class="export-actions">
+            <button type="button" id="btn-copy-plain" class="btn btn-primary">
               Copiar texto limpio
+            </button>
+          </div>
+
+          <!-- Acciones: V1 Marcadores nativos WoltLab 6.2 -->
+          <div id="actions-markers" class="export-actions" hidden>
+            <button type="button" id="btn-copy-markers" class="btn btn-primary">
+              Copiar V1 (Marcadores + Centrado)
+            </button>
+          </div>
+
+          <!-- Acciones: V2 Iconos Unicode + Negritas/Centrado -->
+          <div id="actions-unicode" class="export-actions" hidden>
+            <button type="button" id="btn-copy-unicode-plain" class="btn btn-ghost">
+              Copiar texto Unicode
+            </button>
+            <button type="button" id="btn-copy-unicode-rich" class="btn btn-primary">
+              Copiar V2 (Unicode + Negritas + Centrado)
+            </button>
+          </div>
+
+          <!-- Acciones: V3 Imagen PNG HD con colores OGotcha -->
+          <div id="actions-image" class="export-actions" hidden>
+            <button type="button" id="btn-download-png" class="btn btn-secondary">
+              Descargar .PNG
+            </button>
+            <button type="button" id="btn-copy-png" class="btn btn-primary">
+              Copiar Imagen PNG
             </button>
           </div>
         </div>
@@ -179,43 +210,54 @@
             class="code-textarea"
             readonly
             spellcheck="false"
-            aria-label="Reporte adaptado en texto limpio para el foro OGame ES"
+            aria-label="Reporte adaptado en texto"
             placeholder="Aquí aparecerá la batalla limpia sin etiquetas BBCode..."
           ></textarea>
+
           <div
             id="visual-preview"
             class="visual-preview"
             hidden
-            aria-label="Vista previa visual de la batalla"
+            aria-label="Vista previa de formato WoltLab Suite 6.2"
           ></div>
+
+          <div
+            id="image-stage"
+            class="image-stage"
+            hidden
+            aria-label="Vista previa de imagen PNG con colores originales de OGotcha"
+          >
+            <canvas id="battle-canvas" class="battle-canvas"></canvas>
+            <span id="canvas-meta" class="canvas-meta">PNG HD · Colores originales de OGotcha</span>
+          </div>
         </div>
 
         <div class="panel-footer">
           <div class="stats-row">
             <span class="stat-pill">Líneas útiles: <strong id="stat-output-lines">0</strong></span>
           </div>
-          <span>Compatible con WoltLab Suite™ 6.2.10 (CKEditor 5)</span>
+          <span>Optimizado para WoltLab Suite™ 6.2.10 (CKEditor 5)</span>
         </div>
       </section>
     </main>
 
-    <section class="usage-strip" aria-label="Instrucciones rápidas">
+    <section class="usage-strip" aria-label="Guía rápida de las 3 versiones">
       <div class="usage-item">
-        <span class="step-num">1</span>
+        <span class="step-num">V1</span>
         <div class="usage-text">
-          <strong>Compacta en OGotcha</strong> con tu clave API (`cr-es-...`) y copia el resultado estándar para foros.
+          <strong>Marcadores WoltLab 6.2:</strong> usa las etiquetas nativas <code>&lt;mark class="marker-*"&gt;</code> y <code>class="text-center"</code> permitidas por el servidor del foro.
         </div>
       </div>
       <div class="usage-item">
-        <span class="step-num">2</span>
+        <span class="step-num">V2</span>
         <div class="usage-text">
-          <strong>Pégalo en el panel izquierdo</strong>. El adaptador elimina las etiquetas BBCode que WoltLab 6.2 ya no procesa y conserva los tags de alianza <code>[TAG]</code>.
+          <strong>Iconos Unicode + Negritas:</strong> añade indicadores de color en texto (<code>🔴</code>, <code>🟢</code>, <code>🟠</code>, <code>🔵</code>) con centrado y negritas que ningún filtro puede bloquear.
         </div>
       </div>
       <div class="usage-item">
-        <span class="step-num">3</span>
+        <span class="step-num">V3</span>
         <div class="usage-text">
-          <strong>Elige cómo pegar en el foro</strong>: usa <strong>Copiar texto limpio</strong> para texto plano seguro o <strong>Copiar con colores</strong> para pegar formato enriquecido en el editor visual.
+          <strong>Imagen PNG HD:</strong> conserva al 100 % los colores originales de OGotcha en una imagen lista para pegar (<code>Ctrl+V</code>) o subir al post.
         </div>
       </div>
     </section>
